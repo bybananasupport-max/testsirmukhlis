@@ -1,0 +1,258 @@
+{
+ "duration": 42.86,
+ "cuts": [
+  26.837
+ ],
+ "sentences": [
+  {
+   "id": "lead",
+   "text": "In conclusion, from this project we learn five important things.",
+   "hl": [
+    "five",
+    "important",
+    "things."
+   ],
+   "start": 0.0,
+   "end": 4.996,
+   "words": [
+    0.0,
+    1.3,
+    1.5,
+    1.94,
+    2.38,
+    2.62,
+    3.04,
+    3.26,
+    3.48,
+    3.78,
+    4.24
+   ]
+  },
+  {
+   "id": "p1",
+   "text": "One: IT infrastructure supports Grab's daily work.",
+   "hl": [
+    "IT",
+    "infrastructure"
+   ],
+   "start": 4.994,
+   "end": 8.121,
+   "words": [
+    5.14,
+    5.68,
+    6.04,
+    6.48,
+    7.02,
+    7.3,
+    7.52
+   ]
+  },
+  {
+   "id": "p2",
+   "text": "Two: internet and wireless technology connect users, and security protects their information.",
+   "hl": [
+    "internet",
+    "wireless",
+    "security"
+   ],
+   "start": 7.85,
+   "end": 13.426,
+   "words": [
+    8.1,
+    8.8,
+    9.1,
+    9.34,
+    9.56,
+    10.14,
+    10.5,
+    10.94,
+    11.28,
+    11.56,
+    12.14,
+    12.54
+   ]
+  },
+  {
+   "id": "p3",
+   "text": "Three: MIS helps management, operational and technical decisions.",
+   "hl": [
+    "MIS",
+    "decisions."
+   ],
+   "start": 13.25,
+   "end": 18.056,
+   "words": [
+    13.5,
+    14.2,
+    14.44,
+    14.8,
+    15.32,
+    16.0,
+    16.64,
+    17.12
+   ]
+  },
+  {
+   "id": "p4",
+   "text": "Four: DSS and BI help managers make decisions with data.",
+   "hl": [
+    "DSS",
+    "BI",
+    "data."
+   ],
+   "start": 17.95,
+   "end": 22.046,
+   "words": [
+    18.2,
+    18.64,
+    18.74,
+    19.0,
+    19.38,
+    19.62,
+    19.9,
+    20.5,
+    21.14,
+    21.38
+   ]
+  },
+  {
+   "id": "p5",
+   "text": "Five: integrated enterprise systems help Grab grow and stay competitive.",
+   "hl": [
+    "integrated",
+    "enterprise",
+    "competitive."
+   ],
+   "start": 21.83,
+   "end": 26.837,
+   "words": [
+    22.08,
+    23.06,
+    23.42,
+    24.06,
+    24.4,
+    24.7,
+    25.22,
+    25.26,
+    25.58,
+    25.86
+   ]
+  },
+  {
+   "id": "close",
+   "text": "To close, Grab is not just an app.",
+   "hl": [
+    "not",
+    "just",
+    "an",
+    "app."
+   ],
+   "start": 26.837,
+   "end": 30.0,
+   "words": [
+    26.98,
+    27.54,
+    28.3,
+    29.06,
+    29.3
+   ]
+  },
+  {
+   "id": "runs",
+   "text": "It is a company that runs on information.",
+   "hl": [
+    "runs",
+    "on",
+    "information."
+   ],
+   "start": 29.723,
+   "end": 32.292,
+   "words": [
+    29.86,
+    29.96,
+    30.16,
+    30.36,
+    30.74,
+    31.0,
+    31.2,
+    31.42
+   ]
+  },
+  {
+   "id": "good",
+   "text": "With good information systems, Grab can make better decisions, give better service and keep growing.",
+   "hl": [
+    "better",
+    "decisions,",
+    "service",
+    "growing."
+   ],
+   "start": 32.282,
+   "end": 38.14,
+   "words": [
+    32.48,
+    32.7,
+    32.92,
+    33.26,
+    34.26,
+    34.4,
+    34.62,
+    34.78,
+    35.06,
+    35.98,
+    36.12,
+    36.42,
+    36.98,
+    37.24,
+    37.5
+   ]
+  },
+  {
+   "id": "thanks",
+   "text": "Thank you for watching and listening.",
+   "hl": [
+    "Thank",
+    "you"
+   ],
+   "start": 38.21,
+   "end": 40.44,
+   "words": [
+    38.46,
+    38.68,
+    38.86,
+    39.08,
+    39.38,
+    39.58
+   ]
+  },
+  {
+   "id": "salam",
+   "text": "I conclude with Assalamualaikum.",
+   "hl": [
+    "Assalamualaikum."
+   ],
+   "start": 39.99,
+   "end": 42.86,
+   "words": [
+    40.24,
+    40.34,
+    40.74,
+    41.16,
+    41.54,
+    42.06
+   ]
+  }
+ ],
+ "segments": [
+  {
+   "clip": 0,
+   "in": 0.0,
+   "out": 26.837
+  },
+  {
+   "clip": 1,
+   "in": 0.677,
+   "out": 16.7
+  }
+ ]
+}

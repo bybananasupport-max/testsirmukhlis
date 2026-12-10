@@ -1,0 +1,146 @@
+{
+ "clips": [
+  {
+   "mp4": "concl_1.mp4",
+   "json": "concl_1_raw.json"
+  },
+  {
+   "mp4": "concl_2.mp4",
+   "json": "concl_2_raw.json"
+  }
+ ],
+ "out": "../public/footage/concl_v1.mp4",
+ "timeline": "../src/data/concl.json",
+ "grade": "curves=all='0/0 0.3/0.26 0.65/0.6 1/0.74',colorbalance=rs=-0.03:bs=0.02:rm=-0.02:gm=0.01:rh=-0.05:bh=-0.02,eq=saturation=1.08",
+ "sentences": [
+  {
+   "id": "lead",
+   "clip": 0,
+   "from": 0,
+   "to": 10,
+   "text": "In conclusion, from this project we learn five important things.",
+   "hl": [
+    "five",
+    "important",
+    "things."
+   ]
+  },
+  {
+   "id": "p1",
+   "clip": 0,
+   "from": 11,
+   "to": 17,
+   "text": "One: IT infrastructure supports Grab's daily work.",
+   "hl": [
+    "IT",
+    "infrastructure"
+   ]
+  },
+  {
+   "id": "p2",
+   "clip": 0,
+   "from": 18,
+   "to": 29,
+   "text": "Two: internet and wireless technology connect users, and security protects their information.",
+   "hl": [
+    "internet",
+    "wireless",
+    "security"
+   ]
+  },
+  {
+   "id": "p3",
+   "clip": 0,
+   "from": 30,
+   "to": 37,
+   "text": "Three: MIS helps management, operational and technical decisions.",
+   "hl": [
+    "MIS",
+    "decisions."
+   ]
+  },
+  {
+   "id": "p4",
+   "clip": 0,
+   "from": 38,
+   "to": 47,
+   "text": "Four: DSS and BI help managers make decisions with data.",
+   "hl": [
+    "DSS",
+    "BI",
+    "data."
+   ]
+  },
+  {
+   "id": "p5",
+   "clip": 0,
+   "from": 48,
+   "to": 57,
+   "text": "Five: integrated enterprise systems help Grab grow and stay competitive.",
+   "hl": [
+    "integrated",
+    "enterprise",
+    "competitive."
+   ]
+  },
+  {
+   "id": "close",
+   "clip": 1,
+   "from": 0,
+   "to": 4,
+   "text": "To close, Grab is not just an app.",
+   "hl": [
+    "not",
+    "just",
+    "an",
+    "app."
+   ]
+  },
+  {
+   "id": "runs",
+   "clip": 1,
+   "from": 5,
+   "to": 12,
+   "text": "It is a company that runs on information.",
+   "hl": [
+    "runs",
+    "on",
+    "information."
+   ]
+  },
+  {
+   "id": "good",
+   "clip": 1,
+   "from": 13,
+   "to": 27,
+   "text": "With good information systems, Grab can make better decisions, give better service and keep growing.",
+   "hl": [
+    "better",
+    "decisions,",
+    "service",
+    "growing."
+   ]
+  },
+  {
+   "id": "thanks",
+   "clip": 1,
+   "from": 28,
+   "to": 33,
+   "text": "Thank you for watching and listening.",
+   "hl": [
+    "Thank",
+    "you"
+   ]
+  },
+  {
+   "id": "salam",
+   "clip": 1,
+   "from": 34,
+   "to": 39,
+   "text": "I conclude with Assalamualaikum.",
+   "hl": [
+    "Assalamualaikum."
+   ]
+  }
+ ]
+}
