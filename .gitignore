@@ -1,1 +1,6 @@
 node_modules/
+video/public/footage/
+video/out/
+video/work/*.wav
+video/work/*.mp4
+video/work/*.jpg

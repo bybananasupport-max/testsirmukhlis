@@ -18,12 +18,16 @@
   },
   "homepage": "https://github.com/bybananasupport-max/testsirmukhlis#readme",
   "dependencies": {
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
     "@remotion/captions": "^4.0.549",
     "@remotion/cli": "^4.0.549",
     "@remotion/install-whisper-cpp": "^4.0.549",
+    "@types/react": "^19.3.3",
     "motion": "^15.0.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "remotion": "^4.0.549"
+    "remotion": "^4.0.549",
+    "typescript": "^7.0.2"
   }
 }
