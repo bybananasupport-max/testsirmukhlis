@@ -1,0 +1,463 @@
+{
+ "clips": [
+  {
+   "mp4": "q5_1.mp4",
+   "json": "q5_1_raw.json"
+  },
+  {
+   "mp4": "q5_2.mp4",
+   "json": "q5_2_raw.json"
+  },
+  {
+   "mp4": "q5_3.mp4",
+   "json": "q5_3_raw.json"
+  },
+  {
+   "mp4": "q5_4.mp4",
+   "json": "q5_4_raw.json"
+  }
+ ],
+ "out": "../public/footage/q5_v1.mp4",
+ "timeline": "../src/data/q5.json",
+ "grade": "curves=all='0/0 0.3/0.26 0.65/0.6 1/0.74',colorbalance=rs=-0.03:bs=0.02:rm=-0.02:gm=0.01:rh=-0.05:bh=-0.02,eq=saturation=1.08",
+ "sentences": [
+  {
+   "id": "hello",
+   "clip": 0,
+   "from": 0,
+   "to": 4,
+   "text": "Hello again, I am Amiinul.",
+   "hl": [
+    "Amiinul."
+   ]
+  },
+  {
+   "id": "present",
+   "clip": 0,
+   "from": 5,
+   "to": 9,
+   "text": "I will present Question 5.",
+   "hl": [
+    "Question",
+    "5."
+   ]
+  },
+  {
+   "id": "about",
+   "clip": 0,
+   "from": 10,
+   "to": 20,
+   "text": "This question is about four systems: ERP, HRM, CRM and SCM.",
+   "hl": [
+    "ERP,",
+    "HRM,",
+    "CRM",
+    "SCM."
+   ]
+  },
+  {
+   "id": "integrated",
+   "clip": 0,
+   "from": 21,
+   "to": 26,
+   "text": "Integrated means these systems are connected.",
+   "hl": [
+    "Integrated",
+    "connected."
+   ]
+  },
+  {
+   "id": "share",
+   "clip": 0,
+   "from": 27,
+   "to": 31,
+   "text": "They can share important information.",
+   "hl": [
+    "share"
+   ]
+  },
+  {
+   "id": "whole",
+   "clip": 0,
+   "from": 32,
+   "to": 41,
+   "text": "This helps managers see how the whole business is doing.",
+   "hl": [
+    "whole",
+    "business"
+   ]
+  },
+  {
+   "id": "longterm",
+   "clip": 0,
+   "from": 42,
+   "to": 49,
+   "text": "Then they can make better long-term decisions.",
+   "hl": [
+    "long-term",
+    "decisions."
+   ]
+  },
+  {
+   "id": "strategic",
+   "clip": 0,
+   "from": 50,
+   "to": 54,
+   "text": "We call this a strategic decision.",
+   "hl": [
+    "strategic",
+    "decision."
+   ]
+  },
+  {
+   "id": "erp",
+   "clip": 1,
+   "from": 0,
+   "to": 1,
+   "text": "First, ERP.",
+   "hl": [
+    "ERP."
+   ]
+  },
+  {
+   "id": "erpdef",
+   "clip": 1,
+   "from": 2,
+   "to": 6,
+   "text": "ERP means Enterprise Resource Planning.",
+   "hl": [
+    "Enterprise",
+    "Resource",
+    "Planning."
+   ]
+  },
+  {
+   "id": "money",
+   "clip": 1,
+   "from": 7,
+   "to": 17,
+   "text": "It helps a company manage money, like revenue, expenses and costs.",
+   "hl": [
+    "money,"
+   ]
+  },
+  {
+   "id": "perf",
+   "clip": 1,
+   "from": 18,
+   "to": 27,
+   "text": "It also shows how each part of the business performs.",
+   "hl": [
+    "performs."
+   ]
+  },
+  {
+   "id": "invest",
+   "clip": 1,
+   "from": 28,
+   "to": 36,
+   "text": "With this information, Grab managers can decide where to invest.",
+   "hl": [
+    "invest."
+   ]
+  },
+  {
+   "id": "hrm",
+   "clip": 1,
+   "from": 37,
+   "to": 38,
+   "text": "Next, HRM.",
+   "hl": [
+    "HRM."
+   ]
+  },
+  {
+   "id": "hrmdef",
+   "clip": 1,
+   "from": 39,
+   "to": 43,
+   "text": "HRM means Human Resource Management.",
+   "hl": [
+    "Human",
+    "Resource",
+    "Management."
+   ]
+  },
+  {
+   "id": "workday",
+   "clip": 1,
+   "from": 44,
+   "to": 54,
+   "text": "For example, Grab uses Workday for human resources, recruiting, learning and time tracking.",
+   "hl": [
+    "Workday"
+   ]
+  },
+  {
+   "id": "oneview",
+   "clip": 1,
+   "from": 55,
+   "to": 62,
+   "text": "It gives one view of employees across countries.",
+   "hl": [
+    "one",
+    "view"
+   ]
+  },
+  {
+   "id": "workers",
+   "clip": 1,
+   "from": 63,
+   "to": 73,
+   "text": "This helps managers plan how many workers Grab needs to grow.",
+   "hl": [
+    "workers"
+   ]
+  },
+  {
+   "id": "crm",
+   "clip": 2,
+   "from": 0,
+   "to": 1,
+   "text": "Third, CRM.",
+   "hl": [
+    "CRM."
+   ]
+  },
+  {
+   "id": "crmdef",
+   "clip": 2,
+   "from": 2,
+   "to": 6,
+   "text": "CRM means Customer Relationship Management.",
+   "hl": [
+    "Customer",
+    "Relationship",
+    "Management."
+   ]
+  },
+  {
+   "id": "cdp",
+   "clip": 2,
+   "from": 7,
+   "to": 12,
+   "text": "Grab has a customer data platform.",
+   "hl": [
+    "customer",
+    "data",
+    "platform."
+   ]
+  },
+  {
+   "id": "likes",
+   "clip": 2,
+   "from": 13,
+   "to": 20,
+   "text": "It helps Grab understand what each user likes.",
+   "hl": [
+    "likes."
+   ]
+  },
+  {
+   "id": "promo",
+   "clip": 2,
+   "from": 21,
+   "to": 30,
+   "text": "Then, Grab can give suitable promotions to the right user.",
+   "hl": [
+    "right",
+    "user."
+   ]
+  },
+  {
+   "id": "mkt",
+   "clip": 2,
+   "from": 31,
+   "to": 36,
+   "text": "This helps managers plan better marketing.",
+   "hl": [
+    "marketing."
+   ]
+  },
+  {
+   "id": "scm",
+   "clip": 2,
+   "from": 37,
+   "to": 38,
+   "text": "Fourth, SCM.",
+   "hl": [
+    "SCM."
+   ]
+  },
+  {
+   "id": "scmdef",
+   "clip": 2,
+   "from": 39,
+   "to": 43,
+   "text": "SCM means Supply Chain Management.",
+   "hl": [
+    "Supply",
+    "Chain",
+    "Management."
+   ]
+  },
+  {
+   "id": "includes",
+   "clip": 2,
+   "from": 44,
+   "to": 53,
+   "text": "For Grab, this includes managing orders, merchants and delivery partners.",
+   "hl": [
+    "orders,",
+    "merchants",
+    "delivery",
+    "partners."
+   ]
+  },
+  {
+   "id": "merchant",
+   "clip": 2,
+   "from": 54,
+   "to": 65,
+   "text": "Merchants use the GrabMerchant app to manage orders and check their sales.",
+   "hl": [
+    "GrabMerchant"
+   ]
+  },
+  {
+   "id": "forecast",
+   "clip": 2,
+   "from": 66,
+   "to": 69,
+   "text": "Grab also forecasts demand.",
+   "hl": [
+    "forecasts",
+    "demand."
+   ]
+  },
+  {
+   "id": "busy",
+   "clip": 2,
+   "from": 70,
+   "to": 85,
+   "text": "This helps Grab encourage drivers to go to busy areas and plan where to grow next.",
+   "hl": [
+    "busy",
+    "areas"
+   ]
+  },
+  {
+   "id": "example",
+   "clip": 3,
+   "from": 0,
+   "to": 12,
+   "text": "Now, here is a simple example of how these systems work together.",
+   "hl": [
+    "together."
+   ]
+  },
+  {
+   "id": "step1",
+   "clip": 3,
+   "from": 13,
+   "to": 17,
+   "text": "Step 1 is integrated data.",
+   "hl": [
+    "integrated",
+    "data."
+   ]
+  },
+  {
+   "id": "flow",
+   "clip": 3,
+   "from": 18,
+   "to": 40,
+   "text": "When a customer orders GrabFood, customer data goes to CRM, order and delivery data to SCM, and payment data to ERP.",
+   "hl": [
+    "CRM,",
+    "SCM,",
+    "ERP."
+   ]
+  },
+  {
+   "id": "hrmdata",
+   "clip": 3,
+   "from": 41,
+   "to": 44,
+   "text": "HRM: workforce data.",
+   "hl": [
+    "HRM:"
+   ]
+  },
+  {
+   "id": "step2",
+   "clip": 3,
+   "from": 45,
+   "to": 48,
+   "text": "Step 2 is information.",
+   "hl": [
+    "information."
+   ]
+  },
+  {
+   "id": "combine",
+   "clip": 3,
+   "from": 49,
+   "to": 66,
+   "text": "Managers combine this data to understand demand, cost and staff needs, then make strategic decisions.",
+   "hl": [
+    "strategic",
+    "decisions."
+   ]
+  },
+  {
+   "id": "forex",
+   "clip": 3,
+   "from": 67,
+   "to": 79,
+   "text": "For example: where to expand, where to invest, and how to plan marketing.",
+   "hl": [
+    "expand,",
+    "invest,",
+    "marketing."
+   ]
+  },
+  {
+   "id": "step3",
+   "clip": 3,
+   "from": 80,
+   "to": 85,
+   "text": "Step 3 is competitive advantage.",
+   "hl": [
+    "competitive",
+    "advantage."
+   ]
+  },
+  {
+   "id": "better",
+   "clip": 3,
+   "from": 86,
+   "to": 100,
+   "text": "Better decisions can lower costs, improve service, and help Grab respond faster to customer demand.",
+   "hl": [
+    "lower",
+    "costs,",
+    "improve",
+    "service,",
+    "faster"
+   ]
+  },
+  {
+   "id": "compete",
+   "clip": 3,
+   "from": 101,
+   "to": 108,
+   "text": "This is how integrated systems help Grab compete.",
+   "hl": [
+    "integrated",
+    "systems",
+    "compete."
+   ]
+  }
+ ]
+}

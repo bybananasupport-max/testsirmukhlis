@@ -1,0 +1,840 @@
+{
+ "duration": 147.495,
+ "cuts": [
+  25.199,
+  35.267,
+  62.665,
+  101.668
+ ],
+ "sentences": [
+  {
+   "id": "hello",
+   "text": "Hello again, I am Amiinul.",
+   "hl": [
+    "Amiinul."
+   ],
+   "start": 0.0,
+   "end": 2.343,
+   "words": [
+    0.0,
+    1.0,
+    1.52,
+    1.62,
+    1.8
+   ]
+  },
+  {
+   "id": "present",
+   "text": "I will present Question 5.",
+   "hl": [
+    "Question",
+    "5."
+   ],
+   "start": 2.33,
+   "end": 4.322,
+   "words": [
+    2.58,
+    2.76,
+    2.98,
+    3.38,
+    3.66
+   ]
+  },
+  {
+   "id": "about",
+   "text": "This question is about four systems: ERP, HRM, CRM and SCM.",
+   "hl": [
+    "ERP,",
+    "HRM,",
+    "CRM",
+    "SCM."
+   ],
+   "start": 4.496,
+   "end": 10.485,
+   "words": [
+    4.62,
+    4.76,
+    5.08,
+    5.38,
+    5.68,
+    6.06,
+    6.92,
+    7.74,
+    8.72,
+    9.64,
+    9.66
+   ]
+  },
+  {
+   "id": "integrated",
+   "text": "Integrated means these systems are connected.",
+   "hl": [
+    "Integrated",
+    "connected."
+   ],
+   "start": 10.53,
+   "end": 13.615,
+   "words": [
+    10.78,
+    11.4,
+    11.74,
+    12.26,
+    12.68,
+    12.86
+   ]
+  },
+  {
+   "id": "share",
+   "text": "They can share important information.",
+   "hl": [
+    "share"
+   ],
+   "start": 13.748,
+   "end": 17.373,
+   "words": [
+    13.86,
+    13.96,
+    14.2,
+    14.46,
+    16.28
+   ]
+  },
+  {
+   "id": "whole",
+   "text": "This helps managers see how the whole business is doing.",
+   "hl": [
+    "whole",
+    "business"
+   ],
+   "start": 17.472,
+   "end": 20.586,
+   "words": [
+    17.58,
+    17.82,
+    18.1,
+    18.36,
+    18.72,
+    18.92,
+    19.08,
+    19.24,
+    19.54,
+    19.92
+   ]
+  },
+  {
+   "id": "longterm",
+   "text": "Then they can make better long-term decisions.",
+   "hl": [
+    "long-term",
+    "decisions."
+   ],
+   "start": 20.677,
+   "end": 23.224,
+   "words": [
+    20.8,
+    21.02,
+    21.26,
+    21.52,
+    21.72,
+    22.04,
+    22.24,
+    22.4
+   ]
+  },
+  {
+   "id": "strategic",
+   "text": "We call this a strategic decision.",
+   "hl": [
+    "strategic",
+    "decision."
+   ],
+   "start": 23.11,
+   "end": 25.199,
+   "words": [
+    23.36,
+    23.5,
+    23.66,
+    23.9,
+    24.24
+   ]
+  },
+  {
+   "id": "erp",
+   "text": "First, ERP.",
+   "hl": [
+    "ERP."
+   ],
+   "start": 25.199,
+   "end": 27.479,
+   "words": [
+    25.199,
+    26.619
+   ]
+  },
+  {
+   "id": "erpdef",
+   "text": "ERP means Enterprise Resource Planning.",
+   "hl": [
+    "Enterprise",
+    "Resource",
+    "Planning."
+   ],
+   "start": 26.929,
+   "end": 30.149,
+   "words": [
+    27.179,
+    27.599,
+    27.939,
+    28.559,
+    29.139
+   ]
+  },
+  {
+   "id": "money",
+   "text": "It helps a company manage money, like revenue, expenses and costs.",
+   "hl": [
+    "money,"
+   ],
+   "start": 30.013,
+   "end": 35.267,
+   "words": [
+    30.299,
+    30.399,
+    30.839,
+    31.139,
+    31.439,
+    31.899,
+    32.279,
+    32.579,
+    33.679,
+    34.619,
+    34.659
+   ]
+  },
+  {
+   "id": "perf",
+   "text": "It also shows how each part of the business performs.",
+   "hl": [
+    "performs."
+   ],
+   "start": 35.267,
+   "end": 38.792,
+   "words": [
+    35.374,
+    35.494,
+    35.794,
+    36.094,
+    36.354,
+    36.634,
+    36.894,
+    37.154,
+    37.434,
+    37.954
+   ]
+  },
+  {
+   "id": "invest",
+   "text": "With this information, Grab managers can decide where to invest.",
+   "hl": [
+    "invest."
+   ],
+   "start": 38.884,
+   "end": 42.774,
+   "words": [
+    39.134,
+    39.294,
+    39.514,
+    40.454,
+    40.954,
+    41.234,
+    41.554,
+    41.734,
+    41.894
+   ]
+  },
+  {
+   "id": "hrm",
+   "text": "Next, HRM.",
+   "hl": [
+    "HRM."
+   ],
+   "start": 42.809,
+   "end": 44.272,
+   "words": [
+    42.914,
+    43.474
+   ]
+  },
+  {
+   "id": "hrmdef",
+   "text": "HRM means Human Resource Management.",
+   "hl": [
+    "Human",
+    "Resource",
+    "Management."
+   ],
+   "start": 44.124,
+   "end": 47.187,
+   "words": [
+    44.374,
+    45.074,
+    45.374,
+    45.694,
+    46.114
+   ]
+  },
+  {
+   "id": "workday",
+   "text": "For example, Grab uses Workday for human resources, recruiting, learning and time tracking.",
+   "hl": [
+    "Workday"
+   ],
+   "start": 47.204,
+   "end": 53.513,
+   "words": [
+    47.454,
+    47.594,
+    48.474,
+    49.314,
+    49.554,
+    49.834,
+    50.794,
+    51.714,
+    52.334,
+    52.434,
+    52.794
+   ]
+  },
+  {
+   "id": "oneview",
+   "text": "It gives one view of employees across countries.",
+   "hl": [
+    "one",
+    "view"
+   ],
+   "start": 52.784,
+   "end": 56.753,
+   "words": [
+    53.034,
+    54.034,
+    54.354,
+    54.614,
+    54.854,
+    55.134,
+    55.574,
+    55.914
+   ]
+  },
+  {
+   "id": "workers",
+   "text": "This helps managers plan how many workers Grab needs to grow.",
+   "hl": [
+    "workers"
+   ],
+   "start": 56.824,
+   "end": 62.665,
+   "words": [
+    57.074,
+    57.334,
+    57.674,
+    58.114,
+    58.494,
+    58.714,
+    59.014,
+    60.414,
+    61.114,
+    61.794,
+    62.014
+   ]
+  },
+  {
+   "id": "crm",
+   "text": "Third, CRM.",
+   "hl": [
+    "CRM."
+   ],
+   "start": 62.665,
+   "end": 65.064,
+   "words": [
+    62.665,
+    64.005
+   ]
+  },
+  {
+   "id": "crmdef",
+   "text": "CRM means Customer Relationship Management.",
+   "hl": [
+    "Customer",
+    "Relationship",
+    "Management."
+   ],
+   "start": 64.575,
+   "end": 67.823,
+   "words": [
+    64.825,
+    65.505,
+    65.785,
+    66.185,
+    66.925
+   ]
+  },
+  {
+   "id": "cdp",
+   "text": "Grab has a customer data platform.",
+   "hl": [
+    "customer",
+    "data",
+    "platform."
+   ],
+   "start": 67.998,
+   "end": 70.31,
+   "words": [
+    68.225,
+    68.225,
+    68.485,
+    68.745,
+    69.045,
+    69.445
+   ]
+  },
+  {
+   "id": "likes",
+   "text": "It helps Grab understand what each user likes.",
+   "hl": [
+    "likes."
+   ],
+   "start": 70.383,
+   "end": 73.668,
+   "words": [
+    70.525,
+    70.645,
+    71.025,
+    71.425,
+    71.865,
+    72.365,
+    72.705,
+    73.025
+   ]
+  },
+  {
+   "id": "promo",
+   "text": "Then, Grab can give suitable promotions to the right user.",
+   "hl": [
+    "right",
+    "user."
+   ],
+   "start": 73.884,
+   "end": 77.495,
+   "words": [
+    74.065,
+    74.405,
+    74.505,
+    74.765,
+    75.145,
+    75.525,
+    76.025,
+    76.365,
+    76.585,
+    76.745
+   ]
+  },
+  {
+   "id": "mkt",
+   "text": "This helps managers plan better marketing.",
+   "hl": [
+    "marketing."
+   ],
+   "start": 77.478,
+   "end": 79.737,
+   "words": [
+    77.605,
+    77.785,
+    78.045,
+    78.385,
+    78.665,
+    78.965
+   ]
+  },
+  {
+   "id": "scm",
+   "text": "Fourth, SCM.",
+   "hl": [
+    "SCM."
+   ],
+   "start": 79.535,
+   "end": 81.605,
+   "words": [
+    79.785,
+    80.805
+   ]
+  },
+  {
+   "id": "scmdef",
+   "text": "SCM means Supply Chain Management.",
+   "hl": [
+    "Supply",
+    "Chain",
+    "Management."
+   ],
+   "start": 81.415,
+   "end": 83.863,
+   "words": [
+    81.665,
+    82.205,
+    82.465,
+    82.805,
+    83.065
+   ]
+  },
+  {
+   "id": "includes",
+   "text": "For Grab, this includes managing orders, merchants and delivery partners.",
+   "hl": [
+    "orders,",
+    "merchants",
+    "delivery",
+    "partners."
+   ],
+   "start": 83.815,
+   "end": 88.298,
+   "words": [
+    84.065,
+    84.265,
+    84.705,
+    84.805,
+    85.205,
+    85.705,
+    86.585,
+    87.245,
+    87.345,
+    87.605
+   ]
+  },
+  {
+   "id": "merchant",
+   "text": "Merchants use the GrabMerchant app to manage orders and check their sales.",
+   "hl": [
+    "GrabMerchant"
+   ],
+   "start": 87.755,
+   "end": 93.937,
+   "words": [
+    88.005,
+    89.085,
+    89.325,
+    89.525,
+    90.205,
+    90.905,
+    91.305,
+    91.905,
+    92.285,
+    92.605,
+    93.005,
+    93.345
+   ]
+  },
+  {
+   "id": "forecast",
+   "text": "Grab also forecasts demand.",
+   "hl": [
+    "forecasts",
+    "demand."
+   ],
+   "start": 93.815,
+   "end": 95.991,
+   "words": [
+    94.065,
+    94.505,
+    94.845,
+    95.205
+   ]
+  },
+  {
+   "id": "busy",
+   "text": "This helps Grab encourage drivers to go to busy areas and plan where to grow next.",
+   "hl": [
+    "busy",
+    "areas"
+   ],
+   "start": 96.063,
+   "end": 101.668,
+   "words": [
+    96.205,
+    96.425,
+    96.705,
+    96.945,
+    97.225,
+    97.805,
+    98.085,
+    98.185,
+    98.385,
+    98.685,
+    99.285,
+    99.805,
+    100.105,
+    100.385,
+    100.565,
+    101.045
+   ]
+  },
+  {
+   "id": "example",
+   "text": "Now, here is a simple example of how these systems work together.",
+   "hl": [
+    "together."
+   ],
+   "start": 101.668,
+   "end": 106.408,
+   "words": [
+    101.777,
+    102.377,
+    102.717,
+    102.917,
+    103.197,
+    103.477,
+    103.897,
+    104.377,
+    104.657,
+    104.877,
+    105.337,
+    105.537,
+    105.697
+   ]
+  },
+  {
+   "id": "step1",
+   "text": "Step 1 is integrated data.",
+   "hl": [
+    "integrated",
+    "data."
+   ],
+   "start": 106.167,
+   "end": 108.821,
+   "words": [
+    106.417,
+    107.017,
+    107.257,
+    107.497,
+    107.877
+   ]
+  },
+  {
+   "id": "flow",
+   "text": "When a customer orders GrabFood, customer data goes to CRM, order and delivery data to SCM, and payment data to ERP.",
+   "hl": [
+    "CRM,",
+    "SCM,",
+    "ERP."
+   ],
+   "start": 108.674,
+   "end": 117.809,
+   "words": [
+    108.897,
+    108.977,
+    109.197,
+    109.577,
+    110.057,
+    110.777,
+    111.117,
+    111.377,
+    111.657,
+    111.897,
+    112.057,
+    112.917,
+    113.557,
+    113.757,
+    114.017,
+    114.337,
+    114.697,
+    115.617,
+    115.857,
+    116.117,
+    116.277,
+    116.537,
+    116.877
+   ]
+  },
+  {
+   "id": "hrmdata",
+   "text": "HRM: workforce data.",
+   "hl": [
+    "HRM:"
+   ],
+   "start": 117.707,
+   "end": 119.974,
+   "words": [
+    117.957,
+    118.557,
+    118.757,
+    119.057
+   ]
+  },
+  {
+   "id": "step2",
+   "text": "Step 2 is information.",
+   "hl": [
+    "information."
+   ],
+   "start": 119.863,
+   "end": 122.022,
+   "words": [
+    120.237,
+    120.497,
+    120.757,
+    121.017
+   ]
+  },
+  {
+   "id": "combine",
+   "text": "Managers combine this data to understand demand, cost and staff needs, then make strategic decisions.",
+   "hl": [
+    "strategic",
+    "decisions."
+   ],
+   "start": 122.027,
+   "end": 128.557,
+   "words": [
+    122.137,
+    122.277,
+    122.377,
+    122.557,
+    122.817,
+    123.077,
+    123.317,
+    123.557,
+    123.937,
+    124.737,
+    125.337,
+    125.397,
+    125.717,
+    126.597,
+    126.897,
+    127.157,
+    127.377,
+    127.697
+   ]
+  },
+  {
+   "id": "forex",
+   "text": "For example: where to expand, where to invest, and how to plan marketing.",
+   "hl": [
+    "expand,",
+    "invest,",
+    "marketing."
+   ],
+   "start": 128.187,
+   "end": 133.33,
+   "words": [
+    128.437,
+    128.537,
+    128.897,
+    129.677,
+    129.857,
+    130.837,
+    130.857,
+    131.037,
+    131.797,
+    131.817,
+    132.097,
+    132.297,
+    132.537
+   ]
+  },
+  {
+   "id": "step3",
+   "text": "Step 3 is competitive advantage.",
+   "hl": [
+    "competitive",
+    "advantage."
+   ],
+   "start": 133.273,
+   "end": 137.12,
+   "words": [
+    133.697,
+    133.977,
+    134.237,
+    134.477,
+    134.657,
+    135.937
+   ]
+  },
+  {
+   "id": "better",
+   "text": "Better decisions can lower costs, improve service, and help Grab respond faster to customer demand.",
+   "hl": [
+    "lower",
+    "costs,",
+    "improve",
+    "service,",
+    "faster"
+   ],
+   "start": 137.007,
+   "end": 143.49,
+   "words": [
+    137.257,
+    137.677,
+    138.157,
+    138.997,
+    139.177,
+    139.857,
+    140.017,
+    140.757,
+    140.837,
+    141.077,
+    141.257,
+    141.597,
+    142.057,
+    142.317,
+    142.837
+   ]
+  },
+  {
+   "id": "compete",
+   "text": "This is how integrated systems help Grab compete.",
+   "hl": [
+    "integrated",
+    "systems",
+    "compete."
+   ],
+   "start": 143.487,
+   "end": 147.495,
+   "words": [
+    143.737,
+    143.997,
+    144.217,
+    144.397,
+    144.757,
+    145.977,
+    146.597,
+    146.857
+   ]
+  }
+ ],
+ "segments": [
+  {
+   "clip": 0,
+   "in": 0.0,
+   "out": 25.199
+  },
+  {
+   "clip": 1,
+   "in": 0.0,
+   "out": 10.068
+  },
+  {
+   "clip": 1,
+   "in": 10.373,
+   "out": 37.772
+  },
+  {
+   "clip": 2,
+   "in": 0.0,
+   "out": 39.003
+  },
+  {
+   "clip": 3,
+   "in": 0.491,
+   "out": 46.318
+  }
+ ]
+}

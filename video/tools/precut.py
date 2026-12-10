@@ -112,8 +112,11 @@ def remap(c, x):
 timeline = {"duration": round(t, 3), "cuts": [round(o, 3) for (_, _, _, o) in offsets[1:]], "sentences": [],
             "segments": [{"clip": c, "in": round(st, 3), "out": round(en, 3)} for (c, st, en) in segments]}
 for s, (c, st, en) in zip(cfg["sentences"], sent_src):
+    ws = clip_info[c]["words"][s["from"]:s["to"] + 1]
+    # word onsets in the new timeline, so visuals can land on a spoken word
+    words = [round(remap(c, min(en, max(st, w["start"]))), 3) for w in ws]
     timeline["sentences"].append({"id": s["id"], "text": s["text"], "hl": s.get("hl", []),
-                                  "start": round(remap(c, st), 3), "end": round(remap(c, en), 3)})
+                                  "start": round(remap(c, st), 3), "end": round(remap(c, en), 3), "words": words})
 json.dump(timeline, open(os.path.join(base, cfg["timeline"]), "w"), indent=1)
 print(json.dumps({k: timeline[k] for k in ("duration", "cuts", "segments")}))
 for s in timeline["sentences"]:
