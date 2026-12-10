@@ -28,6 +28,12 @@ const HEX = { bg: "040807", panel: "0C2016", panel2: "08140E", green: "00B14F", 
 const ANIM = {};
 const anim = (slideNo, name, delay, effect = "fade") => (ANIM[slideNo] = ANIM[slideNo] || []).push({ name, delay, effect });
 
+// centre-crop an image to the exact box aspect so PowerPoint never stretches it
+async function fit(file, w, h, position = "centre") {
+  const W = Math.round(w * 300), H = Math.round(h * 300);
+  return "image/jpeg;base64," + (await sharp(file).resize(W, H, { fit: "cover", position }).jpeg({ quality: 88 }).toBuffer()).toString("base64");
+}
+
 async function png(svgPath, width) {
   return "image/png;base64," + (await sharp(svgPath, { density: 600 }).resize({ width }).png().toBuffer()).toString("base64");
 }
@@ -59,7 +65,7 @@ async function png(svgPath, width) {
   /* ---------------- slide 1: cover ---------------- */
   pres.addSection({ title: "Introduction" });
   let s = pres.addSlide({ masterName: "DARK_COVER", sectionTitle: "Introduction" });
-  s.addImage({ path: ASSET("cover_bg.jpg"), x: 0, y: 0, w: 13.333, h: 7.5, objectName: "cover_bg", transparency: 35 });
+  s.addImage({ data: await fit(ASSET("cover_bg.jpg"), 13.333, 7.5), x: 0, y: 0, w: 13.333, h: 7.5, objectName: "cover_bg", transparency: 30 });
   s.addShape(pres.shapes.RECTANGLE, { x: 0, y: 0, w: 7.6, h: 7.5, fill: { color: HEX.bg, transparency: 15 }, line: { type: "none" }, objectName: "cover_shade" });
   s.addText("TTS1343 · INTRODUCTION TO INFORMATION SYSTEM", { x: 0.8, y: 1.1, w: 7, h: 0.35, fontSize: 12, color: HEX.hi, charSpacing: 3, margin: 0, isTextBox: true, objectName: "cover_course" });
   s.addImage({ data: logo, x: 0.8, y: 1.7, w: 1.25 * logoAR, h: 1.25, objectName: "cover_logo" });
@@ -84,9 +90,23 @@ async function png(svgPath, width) {
   s.addImage({ data: logo, x: 0.6, y: 0.85, w: 0.6 * logoAR, h: 0.6, objectName: "ov_logo" });
   s.addText("Southeast Asia's Super App", { x: 0.6 + 0.6 * logoAR + 0.25, y: 0.83, w: 8, h: 0.65, fontSize: 32, bold: true, color: HEX.white, margin: 0, valign: "middle", isTextBox: true, objectName: "ov_title" });
 
-  const card = (sl, name, x, y, w, h, opt = {}) => {
+  const card = async (sl, name, x, y, w, h, opt = {}) => {
     sl.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.14, fill: { color: HEX.panel }, line: { color: HEX.hi, width: 1, transparency: 55 }, shadow: shadow(), objectName: name + "_card" });
-    if (opt.img) sl.addImage({ path: opt.img, x: x + 0.12, y: y + 0.12, w: w - 0.24, h: opt.imgH, sizing: { type: "cover", w: w - 0.24, h: opt.imgH }, objectName: name + "_img", rounding: false });
+    if (opt.side) {
+      // image on the left, text on the right
+      const iw = opt.side, ih = h - 0.24;
+      sl.addImage({ data: await fit(opt.img, iw, ih, opt.pos), x: x + 0.12, y: y + 0.12, w: iw, h: ih, objectName: name + "_img" });
+      x = x + iw + 0.12; w = w - iw - 0.12;
+      return sl.addText(
+        [
+          { text: opt.kicker, options: { fontSize: 10, color: HEX.hi, charSpacing: 3, breakLine: true } },
+          { text: opt.title, options: { fontSize: opt.titleSize || 22, bold: true, color: HEX.white, breakLine: !!opt.sub } },
+          ...(opt.sub ? [{ text: opt.sub, options: { fontSize: 13, color: HEX.mute } }] : []),
+        ],
+        { x: x + 0.25, y: y + 0.2, w: w - 0.45, h: h - 0.4, margin: 0, valign: "middle", paraSpaceAfter: 4, isTextBox: true, objectName: name + "_text" },
+      );
+    }
+    if (opt.img) sl.addImage({ data: await fit(opt.img, w - 0.24, opt.imgH, opt.pos), x: x + 0.12, y: y + 0.12, w: w - 0.24, h: opt.imgH, objectName: name + "_img" });
     const ty = y + (opt.img ? opt.imgH + 0.22 : h - 1.25);
     sl.addText(
       [
@@ -99,11 +119,11 @@ async function png(svgPath, width) {
   };
   // row 1: three cards with visuals; row 2: two wide cards
   const r1 = (i) => 0.6 + i * 4.1;
-  card(s, "ov_ride", r1(0), 1.75, 3.85, 2.55, { img: ASSET("city.jpg"), imgH: 1.3, kicker: "INDUSTRY", title: "Ride-hailing", sub: "Booking a ride with a mobile app" });
-  card(s, "ov_super", r1(1), 1.75, 3.85, 2.55, { img: ASSET("super.jpg"), imgH: 1.3, kicker: "WHAT IS GRAB?", title: "Super App", sub: "A technology company" });
-  card(s, "ov_2012", r1(2), 1.75, 3.85, 2.55, { img: ASSET("y2012.jpg"), imgH: 1.3, kicker: "SINCE 2012", title: "Started as MyTeksi", sub: "Kuala Lumpur, Malaysia" });
-  card(s, "ov_founders", 0.6, 4.5, 6.0, 2.3, { img: IMG("founders.jpg"), imgH: 1.15, kicker: "2 FOUNDERS", title: "Anthony Tan & Tan Hooi Ling", titleSize: 20 });
-  card(s, "ov_hq", 6.75, 4.5, 5.95, 2.3, { img: ASSET("map.jpg"), imgH: 1.15, kicker: "TODAY", title: "HQ Singapore · 8 countries", sub: "Across Southeast Asia", titleSize: 20 });
+  await card(s, "ov_ride", r1(0), 1.75, 3.85, 2.55, { img: ASSET("city.jpg"), imgH: 1.3, kicker: "INDUSTRY", title: "Ride-hailing", sub: "Booking a ride with a mobile app" });
+  await card(s, "ov_super", r1(1), 1.75, 3.85, 2.55, { img: ASSET("super.jpg"), imgH: 1.3, kicker: "WHAT IS GRAB?", title: "Super App", sub: "A technology company" });
+  await card(s, "ov_2012", r1(2), 1.75, 3.85, 2.55, { img: ASSET("y2012.jpg"), imgH: 1.3, pos: "north", kicker: "SINCE 2012", title: "Started as MyTeksi", sub: "Kuala Lumpur, Malaysia" });
+  await card(s, "ov_founders", 0.6, 4.5, 6.0, 2.3, { img: IMG("founders.jpg"), side: 2.6, pos: "centre", kicker: "2 FOUNDERS", title: "Anthony Tan & Tan Hooi Ling", sub: "Started Grab together", titleSize: 20 });
+  await card(s, "ov_hq", 6.75, 4.5, 5.95, 2.3, { img: ASSET("map.jpg"), side: 2.9, pos: "left", kicker: "TODAY", title: "HQ Singapore · 8 countries", sub: "Across Southeast Asia", titleSize: 20 });
   anim(2, "ov_kicker", 100); anim(2, "ov_logo", 200, "zoom"); anim(2, "ov_title", 300);
   ["ov_ride", "ov_super", "ov_2012", "ov_founders", "ov_hq"].forEach((n, i) => ["_card", "_img", "_text"].forEach((p) => anim(2, n + p, 600 + i * 250, "zoom")));
   s.addNotes("Our group chose Grab from the ride-hailing industry. Ride-hailing means booking a ride with a mobile app. Grab is a technology company and many people call it a super app. Grab started in 2012 in Kuala Lumpur; at that time its name was MyTeksi. It was started by Anthony Tan and Tan Hooi Ling. Today, Grab is based in Singapore and works in eight countries in Southeast Asia.");
@@ -117,7 +137,7 @@ async function png(svgPath, width) {
     ["wd_del", "02 · DELIVERIES", "GrabFood · GrabMart", "Food and groceries to your door", IMG("grabfood.jpg")],
     ["wd_fin", "03 · FINANCIAL", "GrabPay", "Cashless payment in one app", IMG("grabpay.jpg")],
   ];
-  svc.forEach(([n, k, t, sub, img], i) => card(s, n, r1(i), 1.75, 3.85, 2.65, { img, imgH: 1.45, kicker: k, title: t, sub, titleSize: 20 }));
+  for (const [i, [n, k, t, sub, img]] of svc.entries()) await card(s, n, r1(i), 1.75, 3.85, 2.65, { img, imgH: 1.45, kicker: k, title: t, sub, titleSize: 20 });
 
   // flow card: data -> information systems -> better decisions (native shapes, editable)
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y: 4.6, w: 7.35, h: 2.2, rectRadius: 0.14, fill: { color: HEX.panel }, line: { color: HEX.hi, width: 1, transparency: 55 }, shadow: shadow(), objectName: "wd_flow_card" });
@@ -137,13 +157,13 @@ async function png(svgPath, width) {
   s.addText(
     [
       { text: "PROJECT OBJECTIVE", options: { fontSize: 10, color: HEX.hi, charSpacing: 3, breakLine: true } },
-      { text: "To study how ", options: { fontSize: 15, color: HEX.white } },
-      { text: "information systems", options: { fontSize: 15, bold: true, color: HEX.hi } },
-      { text: " help Grab manage its business and make ", options: { fontSize: 15, color: HEX.white } },
-      { text: "better decisions", options: { fontSize: 15, bold: true, color: HEX.hi } },
-      { text: ".", options: { fontSize: 15, color: HEX.white } },
+      { text: "To study how ", options: { fontSize: 17, color: HEX.white } },
+      { text: "information systems", options: { fontSize: 17, bold: true, color: HEX.hi } },
+      { text: " help Grab manage its business and make ", options: { fontSize: 17, color: HEX.white } },
+      { text: "better decisions", options: { fontSize: 17, bold: true, color: HEX.hi } },
+      { text: ".", options: { fontSize: 17, color: HEX.white } },
     ],
-    { x: 8.4, y: 4.75, w: 4.05, h: 1.9, margin: 0, valign: "top", paraSpaceAfter: 6, isTextBox: true, objectName: "wd_obj_text" },
+    { x: 8.4, y: 4.75, w: 4.05, h: 1.9, margin: 0, valign: "middle", paraSpaceAfter: 6, isTextBox: true, objectName: "wd_obj_text" },
   );
   anim(3, "wd_kicker", 100); anim(3, "wd_title", 250);
   ["wd_mob", "wd_del", "wd_fin"].forEach((n, i) => ["_card", "_img", "_text"].forEach((p) => anim(3, n + p, 600 + i * 300, "zoom")));
@@ -199,5 +219,7 @@ async function addAnimations(file) {
     if (!xml.includes("<p:timing>")) xml = xml.replace("</p:sld>", transition + timing + "</p:sld>");
     zip.file(p, xml);
   }
-  fs.writeFileSync(file, await zip.generateAsync({ type: "nodebuffer", compression: "DEFLATE" }));
+  const flat = new JSZip(); // copy files only, so no folder entries end up in the package
+  for (const [k, f] of Object.entries(zip.files)) if (!f.dir) flat.file(k, await f.async("nodebuffer"), { createFolders: false });
+  fs.writeFileSync(file, await flat.generateAsync({ type: "nodebuffer", compression: "DEFLATE" }));
 }
