@@ -6,20 +6,22 @@ export type Box = { x: number; y: number; w: number; h: number; r?: number };
 
 /**
  * Talking-head in a glowing glass frame.
- * `zoom` is the punch-in factor (1 = none), `focusY` is the vertical crop focus (0..1).
+ * The source is shown wide (head to waist) and squeezed horizontally by `slim`
+ * for a slimmer look. `zoom` is a gentle push (keep near 1).
  */
 export const Presenter: React.FC<{
   src: string;
   box: Box;
-  zoom: number;
+  zoom?: number;
   opacity?: number;
   label?: string;
-  startFromFrame: number;
-  focusY?: number;
-}> = ({ src, box, zoom, opacity = 1, label, startFromFrame, focusY = 0.26 }) => {
+  slim?: number;
+  posY?: number; // objectPosition Y in % (100 = keep bottom, crop the ceiling)
+}> = ({ src, box, zoom = 1, opacity = 1, label, slim = 0.93, posY = 100 }) => {
   const f = useCurrentFrame();
   const r = box.r ?? 30;
   const blink = Math.floor(f / (FPS * 0.6)) % 2 === 0;
+  const widen = 1 / slim;
   return (
     <div
       style={{
@@ -35,31 +37,25 @@ export const Presenter: React.FC<{
         background: "#0b0f0d",
       }}
     >
-      <div style={{ position: "absolute", inset: 0, transform: `scale(${zoom})`, transformOrigin: `50% ${focusY * 100 + 6}%` }}>
-        <OffthreadVideo
-          src={staticFile(src)}
-          startFrom={startFromFrame}
-          style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            objectPosition: `50% ${focusY * 100}%`,
-            filter: "contrast(1.04)",
-          }}
-        />
-      </div>
-      {/* cinematic grade: cool shadows, darker wall, green bounce from below */}
       <div
         style={{
           position: "absolute",
-          inset: 0,
-          background:
-            "linear-gradient(180deg, rgba(4,10,8,0.55) 0%, rgba(4,10,8,0.05) 35%, rgba(4,10,8,0.0) 60%, rgba(0,60,30,0.35) 100%)",
-          mixBlendMode: "multiply",
+          top: 0,
+          height: "100%",
+          left: `${(-(widen - 1) / 2) * 100}%`,
+          width: `${widen * 100}%`,
+          transform: `scaleX(${slim}) scale(${zoom})`,
+          transformOrigin: "50% 40%",
         }}
-      />
-      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 70% 60% at 50% 40%, transparent 50%, rgba(0,0,0,0.55) 100%)" }} />
-      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(110deg, rgba(255,255,255,0.07) 0%, transparent 30%)" }} />
+      >
+        <OffthreadVideo
+          src={staticFile(src)}
+          style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: `50% ${posY}%` }}
+        />
+      </div>
+      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(4,10,8,0.45) 0%, rgba(4,10,8,0.0) 30%, rgba(0,0,0,0) 65%, rgba(0,50,25,0.35) 100%)" }} />
+      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 75% 65% at 50% 45%, transparent 55%, rgba(0,0,0,0.5) 100%)" }} />
+      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(110deg, rgba(255,255,255,0.06) 0%, transparent 30%)" }} />
       {label && (
         <div
           style={{
@@ -72,7 +68,6 @@ export const Presenter: React.FC<{
             padding: "7px 14px",
             borderRadius: 99,
             background: "rgba(0,0,0,0.45)",
-            backdropFilter: "blur(6px)",
             color: C.white,
             fontFamily: FONT_MONO,
             fontSize: 17,

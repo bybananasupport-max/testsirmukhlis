@@ -1,31 +1,226 @@
 {
  "clips": [
-  {"mp4": "../public/footage/intro1_raw.mp4", "json": "intro1_raw.json"},
-  {"mp4": "../public/footage/intro2_raw.mp4", "json": "intro2_raw.json"}
+  {
+   "mp4": "../public/footage/intro1_raw.mp4",
+   "json": "intro1_raw.json"
+  },
+  {
+   "mp4": "../public/footage/intro2_raw.mp4",
+   "json": "intro2_raw.json"
+  }
  ],
- "out": "../public/footage/intro_cut.mp4",
+ "out": "../public/footage/intro_v2.mp4",
  "timeline": "../src/data/intro.json",
  "sentences": [
-  {"id": "greet", "clip": 0, "from": 0, "to": 4, "text": "Assalamualaikum and good day, everyone.", "hl": ["everyone."]},
-  {"id": "hook", "clip": 0, "from": 5, "to": 16, "text": "Have you used Grab to go to class or to order food?", "hl": ["Grab"]},
-  {"id": "behind", "clip": 0, "from": 17, "to": 26, "text": "Today, we will look at the information system behind it.", "hl": ["information", "system"]},
-  {"id": "name", "clip": 0, "from": 27, "to": 35, "text": "My name is Muhammad Amiinul Mubaarak bin Abdul Ghani.", "hl": ["Amiinul"]},
-  {"id": "industry", "clip": 0, "from": 36, "to": 44, "text": "Our group chose Grab from the ride-hailing industry.", "hl": ["ride-hailing"]},
-  {"id": "ridehail", "clip": 0, "from": 45, "to": 54, "text": "Ride-hailing means booking a ride with a mobile app.", "hl": ["mobile", "app."]},
-  {"id": "superapp", "clip": 0, "from": 55, "to": 67, "text": "Grab is a technology company, and many people call it a super app.", "hl": ["super", "app."]},
-  {"id": "start", "clip": 0, "from": 68, "to": 74, "text": "Grab started in 2012 in Kuala Lumpur.", "hl": ["2012"]},
-  {"id": "myteksi", "clip": 0, "from": 75, "to": 81, "text": "At that time, its name was MyTeksi.", "hl": ["MyTeksi."]},
-  {"id": "founders", "clip": 0, "from": 82, "to": 91, "text": "It was started by Anthony Tan and Tan Hooi Ling.", "hl": ["Anthony", "Tan", "Hooi", "Ling."]},
-  {"id": "hq", "clip": 0, "from": 92, "to": 97, "text": "Today, Grab is based in Singapore.", "hl": ["Singapore."]},
-  {"id": "countries", "clip": 0, "from": 98, "to": 105, "text": "It works in eight countries in Southeast Asia.", "hl": ["eight", "countries"]},
-  {"id": "three", "clip": 1, "from": 0, "to": 5, "text": "Grab has three types of service.", "hl": ["three"], "trimStart": 0.95},
-  {"id": "mobility", "clip": 1, "from": 6, "to": 9, "text": "First, mobility — like GrabCar.", "hl": ["mobility"]},
-  {"id": "deliveries", "clip": 1, "from": 10, "to": 15, "text": "Second, deliveries — like GrabFood and GrabMart.", "hl": ["deliveries"]},
-  {"id": "financial", "clip": 1, "from": 16, "to": 20, "text": "Third, financial services — like GrabPay.", "hl": ["financial"]},
-  {"id": "data", "clip": 1, "from": 21, "to": 29, "text": "Every day, these services create a lot of data.", "hl": ["data."]},
-  {"id": "is", "clip": 1, "from": 30, "to": 40, "text": "Information systems help Grab manage this data and make better decisions.", "hl": ["better", "decisions."]},
-  {"id": "objective", "clip": 1, "from": 41, "to": 60, "text": "The objective of this project is to study how information systems help Grab manage its business and make better decisions.", "hl": ["objective"]},
-  {"id": "pass", "clip": 1, "from": 61, "to": 71, "text": "Now, I will pass to my group member for Question 1.", "hl": ["Question", "1."]},
-  {"id": "thanks", "clip": 1, "from": 72, "to": 73, "text": "Thank you.", "hl": [], "trimStart": 1.0, "extendEnd": 0.3}
- ]
+  {
+   "id": "greet",
+   "clip": 0,
+   "from": 0,
+   "to": 4,
+   "text": "Assalamualaikum and good day, everyone.",
+   "hl": [
+    "everyone."
+   ]
+  },
+  {
+   "id": "hook",
+   "clip": 0,
+   "from": 5,
+   "to": 16,
+   "text": "Have you used Grab to go to class or to order food?",
+   "hl": [
+    "Grab"
+   ]
+  },
+  {
+   "id": "behind",
+   "clip": 0,
+   "from": 17,
+   "to": 26,
+   "text": "Today, we will look at the information system behind it.",
+   "hl": [
+    "information",
+    "system"
+   ]
+  },
+  {
+   "id": "name",
+   "clip": 0,
+   "from": 27,
+   "to": 35,
+   "text": "My name is Muhammad Amiinul Mubaarak bin Abdul Ghani.",
+   "hl": [
+    "Amiinul"
+   ]
+  },
+  {
+   "id": "industry",
+   "clip": 0,
+   "from": 36,
+   "to": 44,
+   "text": "Our group chose Grab from the ride-hailing industry.",
+   "hl": [
+    "ride-hailing"
+   ]
+  },
+  {
+   "id": "ridehail",
+   "clip": 0,
+   "from": 45,
+   "to": 54,
+   "text": "Ride-hailing means booking a ride with a mobile app.",
+   "hl": [
+    "mobile",
+    "app."
+   ]
+  },
+  {
+   "id": "superapp",
+   "clip": 0,
+   "from": 55,
+   "to": 67,
+   "text": "Grab is a technology company, and many people call it a super app.",
+   "hl": [
+    "super",
+    "app."
+   ]
+  },
+  {
+   "id": "start",
+   "clip": 0,
+   "from": 68,
+   "to": 74,
+   "text": "Grab started in 2012 in Kuala Lumpur.",
+   "hl": [
+    "2012"
+   ]
+  },
+  {
+   "id": "myteksi",
+   "clip": 0,
+   "from": 75,
+   "to": 81,
+   "text": "At that time, its name was MyTeksi.",
+   "hl": [
+    "MyTeksi."
+   ]
+  },
+  {
+   "id": "founders",
+   "clip": 0,
+   "from": 82,
+   "to": 91,
+   "text": "It was started by Anthony Tan and Tan Hooi Ling.",
+   "hl": [
+    "Anthony",
+    "Tan",
+    "Hooi",
+    "Ling."
+   ]
+  },
+  {
+   "id": "hq",
+   "clip": 0,
+   "from": 92,
+   "to": 97,
+   "text": "Today, Grab is based in Singapore.",
+   "hl": [
+    "Singapore."
+   ]
+  },
+  {
+   "id": "countries",
+   "clip": 0,
+   "from": 98,
+   "to": 105,
+   "text": "It works in eight countries in Southeast Asia.",
+   "hl": [
+    "eight",
+    "countries"
+   ]
+  },
+  {
+   "id": "three",
+   "clip": 1,
+   "from": 0,
+   "to": 5,
+   "text": "Grab has three types of service.",
+   "hl": [
+    "three"
+   ]
+  },
+  {
+   "id": "mobility",
+   "clip": 1,
+   "from": 6,
+   "to": 9,
+   "text": "First, mobility \u2014 like GrabCar.",
+   "hl": [
+    "mobility"
+   ]
+  },
+  {
+   "id": "deliveries",
+   "clip": 1,
+   "from": 10,
+   "to": 15,
+   "text": "Second, deliveries \u2014 like GrabFood and GrabMart.",
+   "hl": [
+    "deliveries"
+   ]
+  },
+  {
+   "id": "financial",
+   "clip": 1,
+   "from": 16,
+   "to": 20,
+   "text": "Third, financial services \u2014 like GrabPay.",
+   "hl": [
+    "financial"
+   ]
+  },
+  {
+   "id": "data",
+   "clip": 1,
+   "from": 21,
+   "to": 29,
+   "text": "Every day, these services create a lot of data.",
+   "hl": [
+    "data."
+   ]
+  },
+  {
+   "id": "is",
+   "clip": 1,
+   "from": 30,
+   "to": 40,
+   "text": "Information systems help Grab manage this data and make better decisions.",
+   "hl": [
+    "better",
+    "decisions."
+   ]
+  },
+  {
+   "id": "objective",
+   "clip": 1,
+   "from": 41,
+   "to": 60,
+   "text": "The objective of this project is to study how information systems help Grab manage its business and make better decisions.",
+   "hl": [
+    "objective"
+   ]
+  },
+  {
+   "id": "pass",
+   "clip": 1,
+   "from": 61,
+   "to": 71,
+   "text": "Now, I will pass to my group member for Question 1.",
+   "hl": [
+    "Question",
+    "1."
+   ]
+  }
+ ],
+ "grade": "curves=all='0/0 0.3/0.26 0.65/0.6 1/0.74',colorbalance=rs=-0.03:bs=0.02:rm=-0.02:gm=0.01:rh=-0.05:bh=-0.02,eq=saturation=1.08"
 }

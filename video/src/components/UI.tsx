@@ -177,3 +177,17 @@ const AppFill: React.FC = () => (
     </div>
   </div>
 );
+
+/** Grab logo (white), with optional green glow. Height in px; the mark is ~2.55:1. */
+export const GrabLogo: React.FC<{ height?: number; glow?: number; style?: React.CSSProperties }> = ({ height = 120, glow = 1, style }) => (
+  <Img
+    src={staticFile("img/grab_logo_white.svg")}
+    style={{
+      height,
+      width: height * 2.55,
+      objectFit: "contain",
+      filter: `drop-shadow(0 0 ${height * 0.18 * glow}px rgba(0,177,79,${0.9 * glow})) drop-shadow(0 0 ${height * 0.05}px rgba(255,255,255,${0.35 * glow}))`,
+      ...style,
+    }}
+  />
+);
