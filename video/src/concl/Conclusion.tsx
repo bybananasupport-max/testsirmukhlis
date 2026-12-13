@@ -649,8 +649,8 @@ const Smoke: React.FC<{ t: number }> = ({ t }) => {
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
       {/* smoke stays inside the presenter frame: only the person is consumed, the frame remains */}
-      <AbsoluteFill style={{ clipPath: `inset(${b.y}px ${1920 - b.x - b.w}px ${1080 - b.y - b.h}px ${b.x}px round 30px)` }}>
-      <AbsoluteFill style={{ filter: "url(#cSmoke)" }}>
+      <div style={{ position: "absolute", left: b.x, top: b.y, width: b.w, height: b.h, borderRadius: 30, overflow: "hidden" }}>
+      <div style={{ position: "absolute", left: -b.x, top: -b.y, width: 1920, height: 1080, filter: "url(#cSmoke)" }}>
       {Array.from({ length: N }).map((_, i) => {
         // puffs start low and climb, the later ones higher up the body
         const born = SM - 0.1 + (i / N) * 0.9 + rnd(i + 5) * 0.2;
@@ -679,8 +679,8 @@ const Smoke: React.FC<{ t: number }> = ({ t }) => {
           />
         );
       })}
-      </AbsoluteFill>
-      </AbsoluteFill>
+      </div>
+      </div>
       {Array.from({ length: 26 }).map((_, i) => {
         const born = SM + 0.3 + rnd(i + 40) * 1.6;
         const p = (t - born) / 1.8;
