@@ -137,10 +137,14 @@
    "clip": 1,
    "from": 34,
    "to": 39,
-   "text": "I conclude with Assalamualaikum.",
+   "text": "I conclude with Assalamualaikum warahmatullahi wabarakatuh.",
    "hl": [
-    "Assalamualaikum."
-   ]
+    "Assalamualaikum",
+    "warahmatullahi",
+    "wabarakatuh."
+   ],
+   "out": 20.16,
+   "speech_end": 18.5
   }
  ]
 }

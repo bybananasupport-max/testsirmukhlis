@@ -110,6 +110,11 @@ async function defineLayouts(deck) {
   deck.pres.defineSlideMaster({ title: "GLASS_COVER", background: { data: bg } });
 }
 
+/** A view of the deck whose slide numbers start after `base` slides (for joining parts into one deck). */
+function part(deck, base) {
+  return { ...deck, anim: (no, ...rest) => deck.anim(no + base, ...rest) };
+}
+
 const shadow = () => ({ type: "outer", color: "000000", blur: 18, offset: 6, angle: 90, opacity: 0.4 });
 const glowShadow = () => ({ type: "outer", color: "00B14F", blur: 22, offset: 0, angle: 90, opacity: 0.55 });
 
@@ -197,4 +202,4 @@ async function addAnimations(file, ANIM) {
   fs.writeFileSync(file, await flat.generateAsync({ type: "nodebuffer", compression: "DEFLATE" }));
 }
 
-module.exports = { ROOT, IMG, ASSET, HEX, THEME, fit, contain, png, icon, createDeck, defineLayouts, glass, whiteCard, pill, header, shadow, glowShadow, finish };
+module.exports = { part, ROOT, IMG, ASSET, HEX, THEME, fit, contain, png, icon, createDeck, defineLayouts, glass, whiteCard, pill, header, shadow, glowShadow, finish };

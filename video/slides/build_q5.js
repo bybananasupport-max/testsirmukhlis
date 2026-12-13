@@ -8,10 +8,8 @@ const data = require("../src/data/q5.json");
 const OUT = path.join(K.ROOT, "out/Q5_Slides_Amiinul.pptx");
 const say = (...ids) => ids.map((id) => data.sentences.find((s) => s.id === id).text).join(" ");
 
-(async () => {
-  const deck = K.createDeck({ title: "Grab · Question 5 · Integrated Systems & Strategic Decisions", footer: "TTS1343 · GRAB · QUESTION 5 · INTEGRATED SYSTEMS" });
+async function addSlides(deck) {
   const { pres, anim } = deck;
-  await K.defineLayouts(deck);
   const logo = await K.png(IMG("grab_logo_white.svg"), 1600);
   const logoAR = 24 / 9.4;
   const T = (s, text, o) => s.addText(text, { margin: 0, isTextBox: true, ...o });
@@ -240,5 +238,14 @@ const say = (...ids) => ids.map((id) => data.sentences.find((s) => s.id === id).
   anim(8, "sm_logo", 100, "zoom"); anim(8, "sm_kicker_bg", 300); anim(8, "sm_kicker_t", 300); anim(8, "sm_title", 600); anim(8, "sm_next", 2800);
   s.addNotes(say("compete"));
 
-  await K.finish(deck, OUT);
-})();
+}
+
+module.exports = { addSlides, SLIDES: 8 };
+
+if (require.main === module)
+  (async () => {
+    const deck = K.createDeck({ title: "Grab · Question 5 · Integrated Systems & Strategic Decisions", footer: "TTS1343 · GRAB · QUESTION 5 · INTEGRATED SYSTEMS" });
+    await K.defineLayouts(deck);
+    await addSlides(deck);
+    await K.finish(deck, OUT);
+  })();

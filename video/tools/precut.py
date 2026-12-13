@@ -68,10 +68,11 @@ for s in cfg["sentences"]:
     a, b = ci["words"][s["from"]], ci["words"][s["to"]]
     st = s["in"] if "in" in s else snap_start(ci, a["start"])
     en = s["out"] if "out" in s else snap_end(ci, b["end"])
-    sent_src.append((s["clip"], st, en))
+    se = min(en, s.get("speech_end", snap_end(ci, b["end"])))
+    sent_src.append((s["clip"], st, en, se))
 
 segments = []
-for (c, st, en) in sent_src:
+for (c, st, en, _) in sent_src:
     if segments and segments[-1][0] == c and st - segments[-1][2] <= MAXGAP:
         segments[-1] = (c, segments[-1][1], max(en, segments[-1][2]))
     elif segments and segments[-1][0] == c and st < segments[-1][2]:
@@ -111,12 +112,13 @@ def remap(c, x):
 
 timeline = {"duration": round(t, 3), "cuts": [round(o, 3) for (_, _, _, o) in offsets[1:]], "sentences": [],
             "segments": [{"clip": c, "in": round(st, 3), "out": round(en, 3)} for (c, st, en) in segments]}
-for s, (c, st, en) in zip(cfg["sentences"], sent_src):
+for s, (c, st, en, se) in zip(cfg["sentences"], sent_src):
     ws = clip_info[c]["words"][s["from"]:s["to"] + 1]
     # word onsets in the new timeline, so visuals can land on a spoken word
     words = [round(remap(c, min(en, max(st, w["start"]))), 3) for w in ws]
     timeline["sentences"].append({"id": s["id"], "text": s["text"], "hl": s.get("hl", []),
-                                  "start": round(remap(c, st), 3), "end": round(remap(c, en), 3), "words": words})
+                                  "start": round(remap(c, st), 3), "end": round(remap(c, en), 3),
+                                  "speechEnd": round(remap(c, se), 3), "words": words})
 json.dump(timeline, open(os.path.join(base, cfg["timeline"]), "w"), indent=1)
 print(json.dumps({k: timeline[k] for k in ("duration", "cuts", "segments")}))
 for s in timeline["sentences"]:

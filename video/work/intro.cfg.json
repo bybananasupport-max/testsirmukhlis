@@ -137,7 +137,8 @@
    "hl": [
     "eight",
     "countries"
-   ]
+   ],
+   "out": 39.0
   },
   {
    "id": "three",
@@ -219,7 +220,8 @@
    "hl": [
     "Question",
     "1."
-   ]
+   ],
+   "out": 29.2
   }
  ],
  "grade": "curves=all='0/0 0.3/0.26 0.65/0.6 1/0.74',colorbalance=rs=-0.03:bs=0.02:rm=-0.02:gm=0.01:rh=-0.05:bh=-0.02,eq=saturation=1.08"

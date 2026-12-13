@@ -9,10 +9,10 @@ import { Dot, GrabLogo, Headline, Phone } from "../components/UI";
 import { C, FONT_HEAD, FONT_MONO, FPS, easeInOut, lerp, ramp, rnd, win } from "../theme";
 
 const T0 = 3.0; // chapter title
-const SM = data.duration + 0.25; // smoke starts
-const CR = SM + 3.1; // credits start
+const SM = data.duration - 0.15; // smoke starts (footage ends on an eyes-open frame after the salam bow)
+const CR = SM + 3.9; // credits start
 const CR_LEN = 11; // scroll length
-const TAIL = 0.25 + 3.1 + CR_LEN + 3.2;
+const TAIL = -0.15 + 3.9 + CR_LEN + 3.2;
 export const CONCL_FRAMES = Math.ceil((T0 + data.duration + TAIL) * FPS);
 
 type Sent = Sentence & { words: number[] };
@@ -80,7 +80,7 @@ export const Conclusion: React.FC = () => {
   const T0F = Math.round(T0 * FPS);
   const zoom = 1 + Math.min(0.025, Math.max(0, t - (t >= data.cuts[0] ? data.cuts[0] : 0)) * 0.0025);
   const presIn = ramp(t, -0.4, 0.3);
-  const sceneDark = ramp(t, SM + 1.7, SM + 3.0, easeInOut);
+  const sceneDark = ramp(t, SM + 2.9, SM + 3.8, easeInOut);
   const smoke = ramp(t, SM, SM + 2.4, (x) => x);
   const total = data.duration + TAIL;
 
@@ -99,13 +99,20 @@ export const Conclusion: React.FC = () => {
       <ThanksText t={t} />
       <SmokeGlow t={t} />
       <Sequence from={T0F} layout="none">
-        <div style={{ position: "absolute", inset: 0, filter: smoke > 0 ? `url(#cWarp) brightness(${1 - 0.75 * smoke}) blur(${smoke * 5}px)` : undefined, opacity: presIn * (1 - ramp(t, SM + 1.0, SM + 2.0)) }}>
-          <Presenter src="footage/concl_v1.mp4" box={presenterBox(t)} zoom={zoom} label="AMIINUL · CONCLUSION" />
+        <div style={{ position: "absolute", inset: 0, opacity: presIn * (1 - ramp(t, SM + 3.0, SM + 3.8, easeInOut)) }}>
+          <Presenter
+            src="footage/concl_v1.mp4"
+            box={presenterBox(t)}
+            zoom={zoom}
+            label="AMIINUL · CONCLUSION"
+            plate={smoke > 0 ? "img/concl_plate.jpg" : undefined}
+            personFx={smoke > 0 ? { filter: `url(#cWarp) brightness(${1 - 0.7 * smoke}) blur(${smoke * 4}px)`, opacity: 1 - ramp(t, SM + 0.9, SM + 2.1) } : undefined}
+          />
         </div>
       </Sequence>
-      <NameBadge t={t} />
       <Smoke t={t} />
-      <div style={{ opacity: 1 - ramp(t, data.duration - 0.1, data.duration + 0.3) }}>
+      <NameBadge t={t} />
+      <div style={{ opacity: 1 - ramp(t, (S("salam").speechEnd ?? data.duration) + 0.5, (S("salam").speechEnd ?? data.duration) + 0.9) }}>
         <Caption sentences={SENT} t={t} />
       </div>
       <Credits t={t} />
@@ -173,7 +180,7 @@ const ChapterTitle: React.FC<{ sec: number }> = ({ sec }) => {
 
 const NameBadge: React.FC<{ t: number }> = ({ t }) => {
   const k = ramp(t, TO_LEFT + 0.5, TO_LEFT + 1.1) * (1 - ramp(t, TO_CENTER - 0.3, TO_CENTER + 0.1));
-  const k2 = ramp(t, TO_CENTER + 0.8, TO_CENTER + 1.3) * (1 - ramp(t, SM, SM + 0.6));
+  const k2 = ramp(t, TO_CENTER + 0.8, TO_CENTER + 1.3) * (1 - ramp(t, SM + 2.9, SM + 3.6));
   const one = (box: Box, kk: number) =>
     kk > 0 && (
       <div style={{ position: "absolute", left: box.x, top: box.y + box.h + 16, width: box.w, opacity: kk, transform: `translateY(${(1 - kk) * 20}px)` }}>
@@ -595,7 +602,7 @@ const GoodScene: React.FC<{ t: number }> = ({ t }) => {
 /* ------------------------------------------------------------------ thank you + salam beside the centred presenter */
 
 const ThanksText: React.FC<{ t: number }> = ({ t }) => {
-  const out = ramp(t, SM - 0.2, SM + 0.6);
+  const out = ramp(t, SM + 2.8, SM + 3.5);
   if (t < THX - 0.3 || out >= 1) return null;
   const sal = S("salam").start;
   return (
@@ -604,6 +611,7 @@ const ThanksText: React.FC<{ t: number }> = ({ t }) => {
       <Pop t={t} at={sal + 0.2} style={{ position: "absolute", left: 1300, top: 380, width: 560 }}>
         <GrabLogo height={62} />
         <div style={{ fontFamily: FONT_HEAD, fontWeight: 800, fontSize: 56, color: "#fff", marginTop: 26, lineHeight: 1.05 }}>Assalamualaikum</div>
+        <div style={{ fontFamily: FONT_HEAD, fontWeight: 600, fontSize: 30, color: "rgba(225,245,235,0.85)", marginTop: 10, opacity: ramp(t, W("salam", 5) + 0.4, W("salam", 5) + 0.9) }}>warahmatullahi wabarakatuh</div>
         <div style={{ fontFamily: FONT_MONO, fontSize: 20, letterSpacing: 3, color: C.greenHi, marginTop: 16 }}>TTS1343 · GROUP PROJECT</div>
       </Pop>
     </div>
@@ -637,22 +645,24 @@ const SmokeGlow: React.FC<{ t: number }> = ({ t }) => {
 const Smoke: React.FC<{ t: number }> = ({ t }) => {
   if (t < SM - 0.2 || t > CR + 1.5) return null;
   const b = CENTER;
-  const N = 95;
+  const N = 80;
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
+      {/* smoke stays inside the presenter frame: only the person is consumed, the frame remains */}
+      <AbsoluteFill style={{ clipPath: `inset(${b.y}px ${1920 - b.x - b.w}px ${1080 - b.y - b.h}px ${b.x}px round 30px)` }}>
       <AbsoluteFill style={{ filter: "url(#cSmoke)" }}>
       {Array.from({ length: N }).map((_, i) => {
         // puffs start low and climb, the later ones higher up the body
-        const born = SM - 0.1 + (i / N) * 1.1 + rnd(i + 5) * 0.2;
-        const life = 2.4 + rnd(i + 9) * 0.8;
+        const born = SM - 0.1 + (i / N) * 0.9 + rnd(i + 5) * 0.2;
+        const life = 1.8 + rnd(i + 9) * 0.6;
         const p = (t - born) / life;
         if (p <= 0 || p >= 1) return null;
-        const x0 = b.x + 40 + rnd(i + 1) * (b.w - 80);
+        const x0 = b.x + b.w * 0.5 + (rnd(i + 1) - 0.5) * b.w * 0.5; // over the body, the wall around stays visible
         const y0 = b.y + b.h - (i / N) * b.h * 0.95 + 40;
-        const x = x0 + (rnd(i + 2) - 0.5) * 220 * p;
+        const x = x0 + (rnd(i + 2) - 0.5) * 200 * p;
         const y = y0 - (180 + rnd(i + 3) * 260) * p;
-        const r = 110 + rnd(i + 4) * 110 + 260 * p;
-        const a = Math.min(1, p * 6) * Math.min(1, (1 - p) * 1.8);
+        const r = 55 + rnd(i + 4) * 60 + 120 * p;
+        const a = 0.88 * Math.min(1, p * 6) * Math.min(1, (1 - p) * 1.8);
         return (
           <div
             key={i}
@@ -669,6 +679,7 @@ const Smoke: React.FC<{ t: number }> = ({ t }) => {
           />
         );
       })}
+      </AbsoluteFill>
       </AbsoluteFill>
       {Array.from({ length: 26 }).map((_, i) => {
         const born = SM + 0.3 + rnd(i + 40) * 1.6;

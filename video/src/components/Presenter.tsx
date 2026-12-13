@@ -1,5 +1,5 @@
 import React from "react";
-import { OffthreadVideo, staticFile, useCurrentFrame } from "remotion";
+import { Img, OffthreadVideo, staticFile, useCurrentFrame } from "remotion";
 import { C, FONT_MONO, FPS } from "../theme";
 
 export type Box = { x: number; y: number; w: number; h: number; r?: number };
@@ -17,7 +17,9 @@ export const Presenter: React.FC<{
   label?: string;
   slim?: number;
   posY?: number; // objectPosition Y in % (100 = keep bottom, crop the ceiling)
-}> = ({ src, box, zoom = 1, opacity = 1, label, slim = 0.93, posY = 100 }) => {
+  plate?: string; // empty-room still shown behind the person (for person-only effects)
+  personFx?: React.CSSProperties; // filter/opacity applied to the person layer only, the frame stays
+}> = ({ src, box, zoom = 1, opacity = 1, label, slim = 0.93, posY = 100, plate, personFx }) => {
   const f = useCurrentFrame();
   const r = box.r ?? 30;
   const blink = Math.floor(f / (FPS * 0.6)) % 2 === 0;
@@ -48,10 +50,15 @@ export const Presenter: React.FC<{
           transformOrigin: "50% 40%",
         }}
       >
-        <OffthreadVideo
-          src={staticFile(src)}
-          style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: `50% ${posY}%` }}
-        />
+        {plate && (
+          <Img src={staticFile(plate)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: `50% ${posY}%` }} />
+        )}
+        <div style={{ position: "absolute", inset: 0, ...personFx }}>
+          <OffthreadVideo
+            src={staticFile(src)}
+            style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: `50% ${posY}%` }}
+          />
+        </div>
       </div>
       <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(4,10,8,0.45) 0%, rgba(4,10,8,0.0) 30%, rgba(0,0,0,0) 65%, rgba(0,50,25,0.35) 100%)" }} />
       <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 75% 65% at 50% 45%, transparent 55%, rgba(0,0,0,0.5) 100%)" }} />

@@ -212,7 +212,8 @@
    "text": "This helps managers plan how many workers Grab needs to grow.",
    "hl": [
     "workers"
-   ]
+   ],
+   "out": 37.95
   },
   {
    "id": "crm",
@@ -344,7 +345,8 @@
    "hl": [
     "busy",
     "areas"
-   ]
+   ],
+   "out": 39.95
   },
   {
    "id": "example",
@@ -457,7 +459,8 @@
     "integrated",
     "systems",
     "compete."
-   ]
+   ],
+   "out": 47.7
   }
  ]
 }

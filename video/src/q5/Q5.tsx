@@ -10,7 +10,7 @@ import { Dot, GrabLogo, Headline, Phone } from "../components/UI";
 import { C, FONT_HEAD, FONT_MONO, FPS, easeInOut, lerp, ramp, rnd, spr, win } from "../theme";
 
 const T0 = 3.6; // cold open length (s)
-const TAIL = 4.4; // summary hold + chapter transition
+const TAIL = 3.35; // chapter transition after the footage ends (title is held ~3.9 s after TR_AT)
 export const Q5_FRAMES = Math.ceil((T0 + data.duration + TAIL) * FPS);
 
 type Sent = Sentence & { words: number[] };
@@ -47,7 +47,7 @@ const DASH_OUT = S("erp").start - 0.3;
 const C_IN = S("example").start;
 const C_OUT = S("compete").start + 0.2;
 const END_AT = S("compete").start;
-const TR_AT = data.duration + 0.5; // chapter transition to the Conclusion
+const TR_AT = (S("compete").speechEnd ?? data.duration) + 0.8; // chapter transition to the Conclusion
 
 type CardT = { id: string; open: number; close: number };
 const CARDS_A: CardT[] = [

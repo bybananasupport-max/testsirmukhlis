@@ -1,5 +1,5 @@
 {
- "duration": 42.86,
+ "duration": 46.32,
  "cuts": [
   26.837
  ],
@@ -14,6 +14,7 @@
    ],
    "start": 0.0,
    "end": 4.996,
+   "speechEnd": 4.996,
    "words": [
     0.0,
     1.3,
@@ -37,6 +38,7 @@
    ],
    "start": 4.994,
    "end": 8.121,
+   "speechEnd": 8.121,
    "words": [
     5.14,
     5.68,
@@ -57,6 +59,7 @@
    ],
    "start": 7.85,
    "end": 13.426,
+   "speechEnd": 13.426,
    "words": [
     8.1,
     8.8,
@@ -81,6 +84,7 @@
    ],
    "start": 13.25,
    "end": 18.056,
+   "speechEnd": 18.056,
    "words": [
     13.5,
     14.2,
@@ -102,6 +106,7 @@
    ],
    "start": 17.95,
    "end": 22.046,
+   "speechEnd": 22.046,
    "words": [
     18.2,
     18.64,
@@ -125,6 +130,7 @@
    ],
    "start": 21.83,
    "end": 26.837,
+   "speechEnd": 26.837,
    "words": [
     22.08,
     23.06,
@@ -149,6 +155,7 @@
    ],
    "start": 26.837,
    "end": 30.0,
+   "speechEnd": 30.0,
    "words": [
     26.98,
     27.54,
@@ -167,6 +174,7 @@
    ],
    "start": 29.723,
    "end": 32.292,
+   "speechEnd": 32.292,
    "words": [
     29.86,
     29.96,
@@ -189,6 +197,7 @@
    ],
    "start": 32.282,
    "end": 38.14,
+   "speechEnd": 38.14,
    "words": [
     32.48,
     32.7,
@@ -216,6 +225,7 @@
    ],
    "start": 38.21,
    "end": 40.44,
+   "speechEnd": 40.44,
    "words": [
     38.46,
     38.68,
@@ -227,12 +237,15 @@
   },
   {
    "id": "salam",
-   "text": "I conclude with Assalamualaikum.",
+   "text": "I conclude with Assalamualaikum warahmatullahi wabarakatuh.",
    "hl": [
-    "Assalamualaikum."
+    "Assalamualaikum",
+    "warahmatullahi",
+    "wabarakatuh."
    ],
    "start": 39.99,
-   "end": 42.86,
+   "end": 46.32,
+   "speechEnd": 44.66,
    "words": [
     40.24,
     40.34,
@@ -252,7 +265,7 @@
   {
    "clip": 1,
    "in": 0.677,
-   "out": 16.7
+   "out": 20.16
   }
  ]
 }

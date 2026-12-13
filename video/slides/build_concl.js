@@ -8,10 +8,8 @@ const data = require("../src/data/concl.json");
 const OUT = path.join(K.ROOT, "out/Conclusion_Slides_Amiinul.pptx");
 const say = (...ids) => ids.map((id) => data.sentences.find((s) => s.id === id).text).join(" ");
 
-(async () => {
-  const deck = K.createDeck({ title: "Grab · Conclusion", footer: "TTS1343 · GRAB · CONCLUSION" });
+async function addSlides(deck) {
   const { pres, anim } = deck;
-  await K.defineLayouts(deck);
   const logo = await K.png(IMG("grab_logo_white.svg"), 1600);
   const logoAR = 24 / 9.4;
   const T = (s, text, o) => s.addText(text, { margin: 0, isTextBox: true, ...o });
@@ -96,7 +94,10 @@ const say = (...ids) => ids.map((id) => data.sentences.find((s) => s.id === id).
   s = pres.addSlide({ masterName: "GLASS_COVER", sectionTitle: "Conclusion" });
   s.addImage({ data: logo, x: 0.8, y: 1.2, w: 0.9 * logoAR, h: 0.9, objectName: "ty_logo" });
   T(s, "Thank you for watching", { x: 0.8, y: 2.4, w: 6.5, h: 0.9, fontSize: 36, bold: true, color: HEX.text, objectName: "ty_title" });
-  T(s, "Assalamualaikum", { x: 0.8, y: 3.25, w: 6.5, h: 0.7, fontSize: 30, bold: true, color: HEX.hi, objectName: "ty_salam" });
+  T(s, [
+    { text: "Assalamualaikum", options: { fontSize: 30, bold: true, color: HEX.hi, breakLine: true } },
+    { text: "warahmatullahi wabarakatuh", options: { fontSize: 18, color: HEX.mute } },
+  ], { x: 0.8, y: 3.25, w: 6.5, h: 1.05, valign: "top", objectName: "ty_salam" });
   K.glass(deck, s, "ty_namecard", 0.8, 4.6, 6.0, 1.3);
   T(s, [
     { text: "INTRODUCTION · QUESTION 5 · CONCLUSION", options: { fontSize: 10, color: HEX.hi, charSpacing: 2, breakLine: true } },
@@ -118,5 +119,14 @@ const say = (...ids) => ids.map((id) => data.sentences.find((s) => s.id === id).
   anim(5, "ty_namecard", 1300, "fly"); anim(5, "ty_name", 1300, "fly"); anim(5, "cr_card", 1800, "fly"); anim(5, "cr_text", 1800, "fly");
   s.addNotes(say("thanks", "salam"));
 
-  await K.finish(deck, OUT);
-})();
+}
+
+module.exports = { addSlides, SLIDES: 5 };
+
+if (require.main === module)
+  (async () => {
+    const deck = K.createDeck({ title: "Grab · Conclusion", footer: "TTS1343 · GRAB · CONCLUSION" });
+    await K.defineLayouts(deck);
+    await addSlides(deck);
+    await K.finish(deck, OUT);
+  })();

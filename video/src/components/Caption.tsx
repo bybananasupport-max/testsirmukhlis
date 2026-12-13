@@ -1,7 +1,7 @@
 import React from "react";
 import { C, FONT_BODY, ramp, easeInOut } from "../theme";
 
-export type Sentence = { id: string; text: string; hl: string[]; start: number; end: number };
+export type Sentence = { id: string; text: string; hl: string[]; start: number; end: number; speechEnd?: number };
 
 /** Sentence subtitle. Words brighten as they are spoken (approximate, linear), key words in green. */
 export const Caption: React.FC<{ sentences: Sentence[]; t: number; x?: number; width?: number; y?: number }> = ({
@@ -17,7 +17,7 @@ export const Caption: React.FC<{ sentences: Sentence[]; t: number; x?: number; w
   const inK = ramp(t, s.start - 0.05, s.start + 0.2);
   const nextStart = sentences[sentences.indexOf(s) + 1]?.start ?? s.end + 0.4;
   const outK = ramp(t, nextStart - 0.12, nextStart, easeInOut);
-  const prog = (t - s.start) / Math.max(0.3, s.end - s.start - 0.15);
+  const prog = (t - s.start) / Math.max(0.3, (s.speechEnd ?? s.end) - s.start - 0.15);
   return (
     <div
       style={{
