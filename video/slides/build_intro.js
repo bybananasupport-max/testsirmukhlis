@@ -48,17 +48,13 @@ async function addSlides(deck) {
     { text: "Student ID: ", options: { fontSize: 15, color: HEX.mute } },
     { text: "ASK261210160", options: { fontSize: 17, bold: true, color: HEX.hi } },
   ], { x: 1.05, y: 5.25, w: 5.8, h: 1.25, valign: "middle", paraSpaceAfter: 4, objectName: "cv_name" });
-  K.glass(deck, s, "cv_art", 7.6, 1.15, 5.1, 5.45, { glow: true });
-  // the ride scene from the Intro video: pickup, live route, drop-off and "Driver on the way"
-  s.addImage({ data: await K.fit(ASSET("cover_ride.jpg"), 4.8, 3.43), x: 7.75, y: 1.3, w: 4.8, h: 3.43, objectName: "cv_art_img" });
-  ["Rides", "Food", "Pay"].forEach((l, i) => {
-    K.whiteCard(deck, s, `cv_svc${i}`, 7.75 + i * 1.65, 5.0, 1.5, 1.45);
-    T(s, l, { x: 7.75 + i * 1.65, y: 5.0, w: 1.5, h: 1.45, fontSize: 18, bold: true, color: HEX.ink, align: "center", valign: "middle", objectName: `cv_svc${i}_t` });
-    anim(1, `cv_svc${i}`, 2100 + i * 200, "zoom"); anim(1, `cv_svc${i}_t`, 2100 + i * 200, "zoom");
-  });
+  // real Grab app screens in phone frames: GrabCar booking behind, the app home in front
+  const phone = (f) => "image/png;base64," + require("fs").readFileSync(ASSET(f)).toString("base64");
+  s.addImage({ data: phone("phone_ride.png"), x: 10.0, y: 0.95, w: 5.45 * (1092 / 2035), h: 5.45, objectName: "cv_ride" });
+  s.addImage({ data: phone("phone_home.png"), x: 7.6, y: 1.55, w: 4.75 * (1092 / 1533), h: 4.75, objectName: "cv_home" });
   anim(1, "cv_kicker_bg", 100); anim(1, "cv_kicker_t", 100); anim(1, "cv_logo", 300, "zoom");
   anim(1, "cv_title", 700); anim(1, "cv_title2", 950); anim(1, "cv_sub", 1150);
-  anim(1, "cv_namecard", 1400, "fly"); anim(1, "cv_name", 1400, "fly"); anim(1, "cv_art", 1700, "zoom"); anim(1, "cv_art_img", 1700, "zoom");
+  anim(1, "cv_namecard", 1400, "fly"); anim(1, "cv_name", 1400, "fly"); anim(1, "cv_ride", 1700, "zoom"); anim(1, "cv_home", 1950, "zoom");
   s.addNotes("Assalamualaikum and good day everyone. Have you used Grab to go to class or to order food? Today we will look at the information system behind it. My name is Muhammad Amiinul Mubaarak bin Abdul Ghani (ID: ASK261210160).");
 
   /* ---------------- 2. overview board ---------------- */
