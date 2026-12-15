@@ -49,10 +49,11 @@ async function addSlides(deck) {
     { text: "ASK261210160", options: { fontSize: 17, bold: true, color: HEX.hi } },
   ], { x: 1.05, y: 5.25, w: 5.8, h: 1.25, valign: "middle", paraSpaceAfter: 4, objectName: "cv_name" });
   K.glass(deck, s, "cv_art", 7.6, 1.15, 5.1, 5.45, { glow: true });
-  s.addImage({ data: await K.fit(ASSET("cover_bg.jpg"), 4.8, 3.75), x: 7.75, y: 1.3, w: 4.8, h: 3.75, objectName: "cv_art_img" });
+  // the ride scene from the Intro video: pickup, live route, drop-off and "Driver on the way"
+  s.addImage({ data: await K.fit(ASSET("cover_ride.jpg"), 4.8, 3.43), x: 7.75, y: 1.3, w: 4.8, h: 3.43, objectName: "cv_art_img" });
   ["Rides", "Food", "Pay"].forEach((l, i) => {
-    K.whiteCard(deck, s, `cv_svc${i}`, 7.75 + i * 1.65, 5.3, 1.5, 1.1);
-    T(s, l, { x: 7.75 + i * 1.65, y: 5.3, w: 1.5, h: 1.1, fontSize: 18, bold: true, color: HEX.ink, align: "center", valign: "middle", objectName: `cv_svc${i}_t` });
+    K.whiteCard(deck, s, `cv_svc${i}`, 7.75 + i * 1.65, 5.0, 1.5, 1.45);
+    T(s, l, { x: 7.75 + i * 1.65, y: 5.0, w: 1.5, h: 1.45, fontSize: 18, bold: true, color: HEX.ink, align: "center", valign: "middle", objectName: `cv_svc${i}_t` });
     anim(1, `cv_svc${i}`, 2100 + i * 200, "zoom"); anim(1, `cv_svc${i}_t`, 2100 + i * 200, "zoom");
   });
   anim(1, "cv_kicker_bg", 100); anim(1, "cv_kicker_t", 100); anim(1, "cv_logo", 300, "zoom");
