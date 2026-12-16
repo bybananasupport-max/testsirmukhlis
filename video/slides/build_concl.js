@@ -104,7 +104,7 @@ async function addSlides(deck) {
     { text: "Muhammad Amiinul Mubaarak bin Abdul Ghani", options: { fontSize: 17, bold: true, color: HEX.text, breakLine: true } },
     { text: "ASK261210160", options: { fontSize: 16, bold: true, color: HEX.hi } },
   ], { x: 1.05, y: 4.68, w: 5.6, h: 1.15, valign: "middle", paraSpaceAfter: 3, objectName: "ty_name" });
-  K.glass(deck, s, "cr_card", 7.6, 1.6, 4.95, 3.9);
+  K.glass(deck, s, "cr_card", 7.6, 1.9, 4.95, 3.3);
   const block = (k, lines) => [
     { text: k, options: { fontSize: 10, bold: true, color: HEX.hi, charSpacing: 3, breakLine: true, paraSpaceBefore: 10 } },
     ...lines.map((l, i) => ({ text: l, options: { fontSize: 14, color: HEX.text, breakLine: true } })),
@@ -113,8 +113,7 @@ async function addSlides(deck) {
     ...block("COURSE", ["TTS1343 · Introduction to Information System"]),
     ...block("PROJECT", ["Grab · The Invisible Network"]),
     ...block("SOURCES", ["Grab full-year results 2021–2025", "Grab Tech blog · Grab press releases", "GrabMerchant app · Workday HCM (examples)"]),
-    ...block("MADE WITH", ["Remotion · ffmpeg · Whisper"]),
-  ], { x: 7.9, y: 1.7, w: 4.4, h: 3.7, valign: "middle", objectName: "cr_text" });
+  ], { x: 7.9, y: 2.0, w: 4.4, h: 3.1, valign: "middle", objectName: "cr_text" });
   anim(5, "ty_logo", 100, "zoom"); anim(5, "ty_title", 400); anim(5, "ty_salam", 900);
   anim(5, "ty_namecard", 1300, "fly"); anim(5, "ty_name", 1300, "fly"); anim(5, "cr_card", 1800, "fly"); anim(5, "cr_text", 1800, "fly");
   s.addNotes(say("thanks", "salam"));
